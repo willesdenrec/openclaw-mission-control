@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Mission Control | AI Agent Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <!-- Terminal Overlay -->
+    <div class="terminal-overlay">
+        <div class="terminal-line">SYSTEM BOOT: OPENCLAW MISSION CONTROL v2.1.4</div>
+        <div class="terminal-line">INITIALIZING NEURAL NETWORK INTERFACE...</div>
+        <div class="terminal-line">AGENT SYNCHRONIZATION: COMPLETE</div>
+        <div class="terminal-line">MISSION CONTROL READY</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-brain-circuit"></i>
+                    <span>OPENCLAW</span>
+                    <span class="logo-sub">MISSION CONTROL</span>
+                </div>
+                <div class="system-time">
+                    <div class="time-display" id="time-display">--:--:--</div>
+                    <div class="date-display" id="date-display">-- --- ----</div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="status-indicators">
+                    <div class="status-indicator active">
+                        <div class="status-dot"></div>
+                        <span>SYSTEM: ONLINE</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot warning"></div>
+                        <span>AGENTS: 8 ACTIVE</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>NETWORK: STABLE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn-alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span class="alert-count">3</span>
+                </button>
+                <button class="btn-command">
+                    <i class="fas fa-terminal"></i>
+                    COMMAND
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">X</div>
+                    <span>OPERATOR: XAVIER</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Left Panel: Agent Office -->
+            <section class="panel agent-office">
+                <div class="panel-header">
+                    <h2><i class="fas fa-robot"></i> AGENT OFFICE</h2>
+                    <div class="panel-controls">
+                        <button class="btn-control"><i class="fas fa-expand"></i></button>
+                        <button class="btn-control"><i class="fas fa-cog"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="office-container">
+                        <!-- Isometric Office Grid -->
+                        <div class="office-grid">
+                            <!-- Agent Workstations -->
+                            <div class="workstation" data-agent="github">
+                                <div class="workstation-monitor">
+                                    <div class="screen">
+                                        <div class="code-stream">
+                                            <div class="code-line">git commit -m "Update"</div>
+                                            <div class="code-line">npm install</div>
+                                            <div class="code-line">deploying...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="agent-avatar">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <div class="workstation-label">
+                                    <span class="agent-name">GitHub Agent</span>
+                                    <span class="agent-status active">ACTIVE</span>
+                                </div>
+                            </div>
+
+                            <div class="workstation" data-agent="coding">
+                                <div class="workstation-monitor">
+                                    <div class="screen">
+                                        <div class="code-stream">
+                                            <div class="code-line">function optimize() {</div>
+                                            <div class="code-line">  return performance;</div>
+                                            <div class="code-line">}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="agent-avatar">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="workstation-label">
+                                    <span class="agent-name">Coding Agent</span>
+                                    <span class="agent-status busy">BUSY</span>
+                                </div>
+                            </div>
+
+                            <div class="workstation" data-agent="research">
+                                <div class="workstation-monitor">
+                                    <div class="screen">
+                                        <div class="code-stream">
+                                            <div class="code-line">Analyzing data...</div>
+                                            <div class="code-line">Pattern detected</div>
+                                            <div class="code-line">Generating report</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="agent-avatar">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="workstation-label">
+                                    <span class="agent-name">Research Agent</span>
+                                    <span class="agent-status idle">IDLE</span>
+                                </div>
+                            </div>
+
+                            <div class="workstation" data-agent="monitoring">
+                                <div class="workstation-monitor">
+                                    <div class="screen">
+                                        <div class="code-stream">
+                                            <div class="code-line">CPU: 42%</div>
+                                            <div class="code-line">MEM: 1.2GB</div>
+                                            <div class="code-line">NET: 45KB/s</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="agent-avatar">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="workstation-label">
+                                    <span class="agent-name">Monitoring Agent</span>
+                                    <span class="agent-status active">ACTIVE</span>
+                                </div>
+                            </div>
+
+                            <!-- Network Connections -->
+                            <div class="network-connections">
+                                <div class="connection" data-from="github" data-to="coding"></div>
+                                <div class="connection" data-from="coding" data-to="research"></div>
+                                <div class="connection" data-from="research" data-to="monitoring"></div>
+                                <div class="connection" data-from="monitoring" data-to="github"></div>
+                            </div>
+
+                            <!-- Data Flow Animation -->
+                            <div class="data-flow">
+                                <div class="data-packet" style="--delay: 0s"></div>
+                                <div class="data-packet" style="--delay: 1s"></div>
+                                <div class="data-packet" style="--delay: 2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Activity Stream & Metrics -->
+            <section class="panel activity-stream">
+                <div class="panel-header">
+                    <h2><i class="fas fa-stream"></i> REAL-TIME ACTIVITY</h2>
+                    <div class="panel-controls">
+                        <button class="btn-control active"><i class="fas fa-play"></i></button>
+                        <button class="btn-control"><i class="fas fa-pause"></i></button>
+                        <button class="btn-control"><i class="fas fa-filter"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="activity-list" id="activity-list">
+                        <!-- Activities will be dynamically added -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: System Metrics -->
+            <section class="panel system-metrics">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-bar"></i> SYSTEM METRICS</h2>
+                    <div class="panel-controls">
+                        <button class="btn-control"><i class="fas fa-sync"></i></button>
+                        <button class="btn-control"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>CPU USAGE</h3>
+                                <span class="metric-value" id="cpu-usage">42%</span>
+                            </div>
+                            <div class="metric-graph">
+                                <div class="graph-bar" style="--value: 42%"></div>
+                            </div>
+                            <div class="metric-footer">
+                                <span class="metric-trend up">+2.1%</span>
+                                <span class="metric-time">Last 5min</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>MEMORY</h3>
+                                <span class="metric-value" id="memory-usage">1.2/4.0 GB</span>
+                            </div>
+                            <div class="metric-graph">
+                                <div class="graph-bar" style="--value: 30%"></div>
+                            </div>
+                            <div class="metric-footer">
+                                <span class="metric-trend stable">±0.0%</span>
+                                <span class="metric-time">Last 5min</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>NETWORK I/O</h3>
+                                <span class="metric-value" id="network-io">45 KB/s</span>
+                            </div>
+                            <div class="metric-graph">
+                                <div class="graph-bar" style="--value: 22%"></div>
+                            </div>
+                            <div class="metric-footer">
+                                <span class="metric-trend down">-5.3%</span>
+                                <span class="metric-time">Last 5min</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <h3>AGENT LOAD</h3>
+                                <span class="metric-value" id="agent-load">68%</span>
+                            </div>
+                            <div class="metric-graph">
+                                <div class="graph-bar" style="--value: 68%"></div>
+                            </div>
+                            <div class="metric-footer">
+                                <span class="metric-trend up">+12.4%</span>
+                                <span class="metric-time">Last 5min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-stats">
+                        <h3>AGENT PERFORMANCE</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Response Time</span>
+                                <span class="stat-value">142ms</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate</span>
+                                <span class="stat-value">98.7%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tasks/Hour</span>
+                                <span class="stat-value">284</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Uptime</span>
+                                <span class="stat-value">99.9%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Panel: Task Queue & Controls -->
+            <section class="panel task-queue">
+                <div class="panel-header">
+                    <h2><i class="fas fa-tasks"></i> TASK QUEUE</h2>
+                    <div class="panel-controls">
+                        <button class="btn-control"><i class="fas fa-plus"></i></button>
+                        <button class="btn-control"><i class="fas fa-trash"></i></button>
+                        <button class="btn-control"><i class="fas fa-random"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="queue-container">
+                        <div class="queue-visualization">
+                            <div class="queue-line">
+                                <div class="task-node" data-task="1">
+                                    <div class="task-icon"><i class="fas fa-code"></i></div>
+                                    <div class="task-label">Code Review</div>
+                                </div>
+                                <div class="task-node" data-task="2">
+                                    <div class="task-icon"><i class="fas fa-database"></i></div>
+                                    <div class="task-label">Data Analysis</div>
+                                </div>
+                                <div class="task-node" data-task="3">
+                                    <div class="task-icon"><i class="fas fa-search"></i></div>
+                                    <div class="task-label">Web Research</div>
+                                </div>
+                                <div class="task-node" data-task="4">
+                                    <div class="task-icon"><i class="fas fa-chart-line"></i></div>
+                                    <div class="task-label">Monitoring</div>
+                                </div>
+                            </div>
+                            <div class="queue-flow">
+                                <div class="flow-particle"></div>
+                                <div class="flow-particle" style="--delay: 0.5s"></div>
+                                <div class="flow-particle" style="--delay: 1s"></div>
+                            </div>
+                        </div>
+                        <div class="queue-controls">
+                            <button class="btn-queue" id="btn-pause-queue">
+                                <i class="fas fa-pause"></i> PAUSE
+                            </button>
+                            <button class="btn-queue" id="btn-clear-queue">
+                                <i class="fas fa-trash"></i> CLEAR
+                            </button>
+                            <button class="btn-queue primary" id="btn-add-task">
+                                <i class="fas fa-plus"></i> ADD TASK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Command Panel -->
+            <section class="panel command-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-terminal"></i> COMMAND CENTER</h2>
+                    <div class="panel-controls">
+                        <button class="btn-control"><i class="fas fa-history"></i></button>
+                        <button class="btn-control"><i class="fas fa-save"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="command-interface">
+                        <div class="command-history" id="command-history">
+                            <div class="command-entry">
+                                <span class="command-prompt">$</span>
+                                <span class="command-text">status --all</span>
+                                <span class="command-time">12:34:56</span>
+                            </div>
+                            <div class="command-output">
+                                <div class="output-line">SYSTEM STATUS: ONLINE</div>
+                                <div class="output-line">ACTIVE AGENTS: 8</div>
+                                <div class="output-line">CPU: 42% | MEM: 1.2GB</div>
+                            </div>
+                        </div>
+                        <div class="command-input">
+                            <span class="command-prompt">$</span>
+                            <input type="text" class="command-field" id="command-field" placeholder="Enter command...">
+                            <button class="btn-send" id="btn-send-command">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="command-suggestions">
+                            <div class="suggestion">status</div>
+                            <div class="suggestion">agent list</div>
+                            <div class="suggestion">deploy</div>
+                            <div class="suggestion">monitor</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <div class="connection-status">
+                    <div class="connection-dot"></div>
+                    <span>CONNECTED TO OPENCLAW CORE</span>
+                </div>
+                <div class="version-info">v2.1.4 | BUILD 2026.03.03</div>
+            </div>
+            <div class="footer-center">
+                <div class="data-stream">
+                    <span class="stream-label">DATA STREAM:</span>
+                    <span class="stream-value" id="data-stream-value">ACTIVE</span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <button class="btn-footer">
+                    <i class="fas fa-shield-alt"></i> SECURITY
+                </button>
+                <button class="btn-footer">
+                    <i class="fas fa-cogs"></i> SETTINGS
+                </button>
+                <button class="btn-footer" id="btn-fullscreen">
+                    <i class="fas fa-expand"></i> FULLSCREEN
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ADD NEW TASK</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="task-type">Task Type</label>
+                    <select id="task-type">
+                        <option value="code">Code Execution</option>
+                        <option value="research">Research</option>
+                        <option value="analysis">Data Analysis</option>
+                        <option value="monitor">Monitoring</option>
+                        <option value="deploy">Deployment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" placeholder="Describe the task..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal secondary">CANCEL</button>
+                <button class="btn-modal primary">ADD TASK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal" id="alert-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> SYSTEM ALERTS</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-list">
+                    <div class="alert-item critical">
+                        <div class="alert-icon"><i class="fas fa-server"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">High CPU Usage</div>
+                            <div class="alert-desc">Coding Agent CPU at 92% for 5 minutes</div>
+                            <div class="alert-time">2 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="alert-item warning">
+                        <div class="alert-icon"><i class="fas fa-network-wired"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">Network Latency</div>
+                            <div class="alert-desc">Response time increased by 45%</div>
+                            <div class="alert-time">15 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="alert-item info">
+                        <div class="alert-icon"><i class="fas fa-robot"></i></div>
+                        <div class="alert-content">
+                            <div class="alert-title">Agent Update Available</div>
+                            <div class="alert-desc">GitHub Agent v2.2.0 ready for deployment</div>
+                            <div class="alert-time">1 hour ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal">DISMISS ALL</button>
+                <button class="btn-modal primary">ACKNOWLEDGE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
